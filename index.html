@@ -13,8 +13,15 @@ body{margin:0;background:var(--deep);color:#eaf3ff;font-family:var(--f);line-hei
 h1,h2,h3,p{margin:0}a{color:inherit}
 :focus-visible{outline:3px solid var(--cy);outline-offset:3px;border-radius:6px}
 .wrap{width:min(1100px,100% - 3rem);margin-inline:auto}
-.topo{background:radial-gradient(ellipse at 15% 25%,#12307f 0,transparent 55%),var(--navy)}
-.topo::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-radial-gradient(ellipse 60% 45% at 18% 30%,transparent 0 26px,rgba(127,211,245,.09) 27px 28px),repeating-radial-gradient(ellipse 55% 50% at 85% 75%,transparent 0 30px,rgba(127,211,245,.07) 31px 32px)}
+body{background:var(--navy)}
+.topo{position:relative;isolation:isolate;background:none}
+.topo::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at var(--gx,15%) var(--gy,25%),rgba(24,60,150,.85) 0,transparent 55%),repeating-radial-gradient(ellipse 1140px 387px at var(--ax,18%) var(--ay,30%),transparent 0 26px,rgba(127,211,245,.1) 27px 28px),repeating-radial-gradient(ellipse 1045px 430px at var(--bx,85%) var(--by,75%),transparent 0 30px,rgba(127,211,245,.08) 31px 32px);-webkit-mask-image:linear-gradient(to bottom,transparent,#000 16%,#000 84%,transparent);mask-image:linear-gradient(to bottom,transparent,#000 16%,#000 84%,transparent)}
+.mq{--gx:50%;--gy:50%;--ax:50%;--ay:50%;--bx:10%;--by:20%}
+.about{--gx:85%;--gy:30%;--ax:18%;--ay:30%;--bx:85%;--by:75%}
+.deck{--gx:50%;--gy:40%;--ax:50%;--ay:35%;--bx:90%;--by:90%}
+.exp{--gx:15%;--gy:20%;--ax:85%;--ay:20%;--bx:10%;--by:85%}
+.ct{--gx:70%;--gy:50%;--ax:20%;--ay:60%;--bx:90%;--by:20%}
+footer.topo{--gx:50%;--gy:50%}
 /* nav */
 nav.top{position:fixed;z-index:20;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + .9rem) clamp(1.25rem,4vw,3rem) .9rem;display:flex;align-items:center;gap:1.6rem;color:#eaf3ff;transition:background .3s,color .3s}
 nav.top.lt{color:var(--ink)}nav.top.sc{background:rgba(6,19,64,.85);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
